@@ -28,7 +28,7 @@ Cột **Kỹ thuật Java** lấy theo Bảng 1.1 (nội dung từng chương).
 | Mã | Chức năng | Nguồn | Trường hợp biên (suy luận) | Kỹ thuật Java (chương) | Phụ thuộc | Người phụ trách |
 |---|---|---|---|---|---|---|
 | F01 | **Mô hình dữ liệu**: enum `LoaiTin` (CHAT, VAO, RA, HE_THONG; RIENG cho mở rộng); record `TinNhan(nguoiGui, noiDung, thoiDiem, loai)` | Dữ liệu, Luật chung | Constructor gọn của record chặn `null`; nội dung rỗng/chỉ khoảng trắng; tin quá dài (chốt giới hạn) | record, enum (Ch6); java.time `LocalDateTime` (Ch6) | — | TV1 |
-| F02 | **Ngoại lệ tự định nghĩa và kiểu kết quả dùng chung** (chốt ở bước 2: ngoại lệ / Optional / sealed `KetQua`): `TenKhongHopLeException`, `LenhKhongHopLeException` | Luật chung | Thông báo lỗi rõ để gửi lại cho khách | ngoại lệ tự định nghĩa; sealed interface nếu chọn (Ch6) | F01 | TV1 |
+| F02 | **Kiểu kết quả dùng chung và ngoại lệ tự định nghĩa** (đã chốt ở bước 2: sealed `KetQua`): `KetQua.ThanhCong` / `KetQua.ThatBai` cho mọi phép nghiệp vụ; `LuuTruException` chỉ cho lỗi đọc ghi tệp (dùng ở F12) | Luật chung | `ThatBai` có lý do null, rỗng hoặc chỉ khoảng trắng → chặn (thông báo lỗi phải rõ để gửi lại cho khách); `ThanhCong` có giá trị null → chặn | sealed interface, record, switch pattern, ngoại lệ tự định nghĩa (Ch6) | F01 | TV1 |
 | F03 | **Phân tích dòng khách gửi (giao thức)**: dòng bắt đầu `/` là lệnh (`/who`, `/stats`, `/quit`), còn lại là tin chat. Ghi **bảng lệnh giao thức** vào `docs/` | Mạng, Luật chung (nhóm D) | Dòng rỗng → bỏ qua; lệnh không có (`/abc`) → trả lỗi, **không** ngắt kết nối; lệnh viết hoa/thường (`/WHO`); thừa khoảng trắng; tin bắt đầu bằng `/` nhưng là chữ thường | switch expression, enum lệnh (Ch6); String (Ch1) | F01, F02 | TV1 |
 | F04 | **Đặt tên khi vào**: hỏi tên, kiểm hợp lệ, giữ chỗ tên | Mạng | Tên rỗng, có khoảng trắng, quá dài, có ký tự `/`; **tên đã có người dùng** → hỏi lại; **hai người cùng đặt một tên cùng lúc** → chỉ một người được (dùng `putIfAbsent`, không dùng "kiểm rồi thêm"); khách ngắt kết nối khi đang hỏi tên | ConcurrentHashMap `putIfAbsent` (Ch3, Ch4) | F02, F05 | TV1 |
 | F05 | **Danh sách kết nối an toàn luồng**: `ConcurrentHashMap<String, PrintWriter>` (tên → luồng ra của socket); thêm, xoá, lấy danh sách | Đồng thời, Kỹ thuật | Xoá tên không có; duyệt danh sách để phát tin trong khi có người vào/ra → không `ConcurrentModificationException`; nhiều luồng thêm/xoá cùng lúc không mất người | ConcurrentHashMap (Ch3, Ch4) | F01 | TV1 |
@@ -55,7 +55,7 @@ Cột **Kỹ thuật Java** lấy theo Bảng 1.1 (nội dung từng chương).
 | Thống kê bằng Streams | F10 (F09 dùng thêm) |
 | record | F01 |
 | enum | F01, F03 |
-| Ngoại lệ tự định nghĩa | F02 |
+| Ngoại lệ tự định nghĩa | F02 (`LuuTruException`, ném ở F12) |
 | try-with-resources khi mở tệp/socket | F08, F11, F12 |
 | Lưu dữ liệu bằng tệp | F12 |
 | Bảng lệnh giao thức (nhóm D) | F03 |
@@ -68,7 +68,7 @@ Cột **Kỹ thuật Java** lấy theo Bảng 1.1 (nội dung từng chương).
 
 ## 5. Điểm nhóm cần tự chốt trước bước 2
 
-1. Cách diễn đạt thất bại dùng chung (F02).
+1. ~~Cách diễn đạt thất bại dùng chung (F02).~~ Đã chốt: sealed interface `KetQua`.
 2. Tin của người gửi có được phát lại cho chính họ không (F07).
 3. Lịch sử 20 tin gồm cả tin vào/ra hay chỉ tin chat (F06).
 4. Thống kê in ở đâu: lệnh `/stats` cho khách hay console máy chủ (F10).
