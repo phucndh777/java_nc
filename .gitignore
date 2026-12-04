@@ -1,0 +1,26 @@
+# Biên dịch
+bin/
+out/
+*.class
+*.jar
+!lib/*.jar
+
+# Eclipse / IntelliJ / VS Code
+.metadata/
+.settings/
+.classpath
+.project
+.idea/
+*.iml
+.vscode/
+
+# Dữ liệu sinh ra khi chạy
+data/*
+!data/.gitkeep
+
+# Cài đặt cá nhân của Claude Code
+.claude/settings.local.json
+
+# Hệ điều hành
+Thumbs.db
+.DS_Store
