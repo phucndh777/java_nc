@@ -2,7 +2,7 @@ package de28.model;
 
 // F03: yêu cầu đã phân tích từ một dòng khách gửi.
 public sealed interface YeuCau
-        permits YeuCau.GuiTin, YeuCau.Who, YeuCau.Stats, YeuCau.Thoat {
+        permits YeuCau.GuiTin, YeuCau.Who, YeuCau.Stats, YeuCau.Thoat, YeuCau.BoQua {
 
     record GuiTin(String noiDung) implements YeuCau {
     }
@@ -14,5 +14,9 @@ public sealed interface YeuCau
     }
 
     record Thoat() implements YeuCau {
+    }
+
+    /** Dòng rỗng hoặc chỉ khoảng trắng: máy chủ không làm gì. */
+    record BoQua() implements YeuCau {
     }
 }
