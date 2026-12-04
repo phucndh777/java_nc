@@ -31,6 +31,8 @@ public class PhienKhach implements Runnable, NoiNhan {
      * Khách ngắt kết nối khi đang hỏi (readLine trả null) thì trả ThatBai.
      */
     KetQua<String> hoiTen(BufferedReader docVao, PrintWriter ghiRa) throws IOException {
+        // Gán trước khi vào phòng: vừa giữ chỗ tên xong là luồng khác đã có thể gọi gui().
+        ra = ghiRa;
         while (true) {
             ghiRa.println("Nhập tên của bạn:");
             String dong = docVao.readLine();
@@ -54,8 +56,14 @@ public class PhienKhach implements Runnable, NoiNhan {
         return ten;
     }
 
+    /**
+     * F07: gửi một dòng qua PrintWriter tự đẩy (autoFlush). PrintWriter không ném IOException
+     * mà ghi nhận lỗi; checkError() trả true nghĩa là khách đã mất kết nối.
+     * synchronized để println và checkError của một lần gửi không bị luồng khác chen vào.
+     */
     @Override
-    public boolean gui(String dong) {
-        throw new UnsupportedOperationException("Chưa làm");
+    public synchronized boolean gui(String dong) {
+        ra.println(dong);
+        return !ra.checkError();
     }
 }

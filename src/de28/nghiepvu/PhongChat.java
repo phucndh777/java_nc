@@ -2,8 +2,10 @@ package de28.nghiepvu;
 
 import de28.luutru.NhatKyChat;
 import de28.model.KetQua;
+import de28.model.LoaiTin;
 import de28.model.TinNhan;
 import de28.model.YeuCau;
+import java.time.LocalDateTime;
 
 // F04, F07, F09, F10: điều phối phòng chat (vào, ra, xử lý dòng, phát tin).
 public class PhongChat {
@@ -35,7 +37,25 @@ public class PhongChat {
         throw new UnsupportedOperationException("Chưa làm");
     }
 
+    /**
+     * F07: lưu tin vào lịch sử rồi gửi tới mọi người trong phòng, kể cả người gửi.
+     * Ai gửi không được (khách đã mất kết nối) thì gỡ khỏi phòng; người khác vẫn nhận.
+     */
     public void phatTin(TinNhan t) {
-        throw new UnsupportedOperationException("Chưa làm");
+        lichSu.them(t);
+        String dong = t.dinhDang();
+        for (NoiNhan noi : danhSach.tatCa()) {
+            if (!noi.gui(dong)) {
+                danhSach.xoaNoi(noi);
+            }
+        }
+    }
+
+    /** F07: gửi lịch sử cho người vừa vào, rồi báo cả phòng "An đã vào phòng". */
+    public void chaoNguoiMoi(String ten, NoiNhan noi) {
+        for (TinNhan cu : lichSu.banSao()) {
+            noi.gui(cu.dinhDang());
+        }
+        phatTin(new TinNhan(ten, ten + " đã vào phòng", LocalDateTime.now(), LoaiTin.VAO));
     }
 }
