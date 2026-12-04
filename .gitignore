@@ -1,5 +1,6 @@
 # Biên dịch
 bin/
+bin-vscode/
 out/
 *.class
 *.jar

@@ -1,11 +1,11 @@
 {
     "java.project.sourcePaths": ["src", "test"],
     "java.project.referencedLibraries": ["lib/**/*.jar"],
-    "java.project.outputPath": "bin",
+    "java.project.outputPath": "bin-vscode",
     "java.configuration.runtimes": [
         {
             "name": "JavaSE-21",
-            "path": "C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot",
+            "path": "C:/Program Files/Eclipse Adoptium/jdk-21.0.13.10002-hotspot",
             "default": true
         }
     ]
