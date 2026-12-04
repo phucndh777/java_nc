@@ -83,7 +83,7 @@ public class PhienKhach implements Runnable, NoiNhan {
 
     /**
      * F04: hỏi tên tới khi được nhận; tên sai hoặc trùng thì báo lỗi và hỏi lại.
-     * Khách ngắt kết nối khi đang hỏi (readLine trả null) thì trả ThatBai.
+     * Khách ngắt kết nối khi đang hỏi (readLine trả null) hoặc gõ /quit thì trả ThatBai.
      */
     KetQua<String> hoiTen(BufferedReader docVao, PrintWriter ghiRa) throws IOException {
         // Gán trước khi vào phòng: vừa giữ chỗ tên xong là luồng khác đã có thể gọi gui().
@@ -93,6 +93,10 @@ public class PhienKhach implements Runnable, NoiNhan {
             String dong = docVao.readLine();
             if (dong == null) {
                 return new KetQua.ThatBai<>("Khách ngắt kết nối khi đang hỏi tên");
+            }
+            // Máy khách (F11) gửi /quit rồi thôi đọc bàn phím; coi là tên sai thì hai bên chờ nhau mãi.
+            if (dong.strip().equalsIgnoreCase("/quit")) {
+                return new KetQua.ThatBai<>("Khách thoát khi đang hỏi tên");
             }
             KetQua<String> kq = phong.vao(dong, this);
             switch (kq) {
