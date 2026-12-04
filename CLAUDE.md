@@ -94,5 +94,10 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
   Remove-Item -Recurse -Force bin -ErrorAction SilentlyContinue
   javac -encoding UTF-8 --release 21 -d bin (Get-ChildItem -Recurse src -Filter *.java).FullName
   ```
+- **Chạy test** (biên dịch cả `src/` và `test/`, JUnit 5 trong `lib/`):
+  ```powershell
+  javac -encoding UTF-8 --release 21 -cp lib/junit-platform-console-standalone-1.11.4.jar -d bin (Get-ChildItem -Recurse src, test -Filter *.java).FullName
+  java -jar lib/junit-platform-console-standalone-1.11.4.jar execute -cp bin --scan-class-path
+  ```
 - **Chạy:** `java -cp bin de28.giaodien.ChayMayChu 5000` và `java -cp bin de28.giaodien.ChayMayKhach localhost 5000`.
 - Luôn **trả lời bằng tiếng Việt**.

@@ -18,6 +18,7 @@ AJP201-De28-PhongChat/
 │  ├─ mang/       MayChuChat, PhienKhach, MayKhachChat
 │  └─ giaodien/   ChayMayChu, ChayMayKhach
 ├─ test/de28/     kiểm thử JUnit 5
+├─ lib/           junit-platform-console-standalone-1.11.4.jar
 ├─ data/          nhật ký chat khi chạy
 ├─ docs/          bảng chức năng, sơ đồ
 └─ README.md
@@ -36,6 +37,20 @@ Nếu `java -version` chưa ra 21, đặt `JAVA_HOME` tới thư mục trên và
 Remove-Item -Recurse -Force bin -ErrorAction SilentlyContinue
 javac -encoding UTF-8 --release 21 -d bin (Get-ChildItem -Recurse src -Filter *.java).FullName
 ```
+
+## Kiểm thử (JUnit 5)
+
+Thư viện: `lib/junit-platform-console-standalone-1.11.4.jar` (đã có trong repo). Test nằm trong `test/`.
+Biên dịch cả `src/` và `test/` rồi chạy toàn bộ test:
+
+```powershell
+Remove-Item -Recurse -Force bin -ErrorAction SilentlyContinue
+javac -encoding UTF-8 --release 21 -cp lib/junit-platform-console-standalone-1.11.4.jar -d bin (Get-ChildItem -Recurse src, test -Filter *.java).FullName
+java -jar lib/junit-platform-console-standalone-1.11.4.jar execute -cp bin --scan-class-path
+```
+
+Kết quả đạt khi dòng cuối có `0 tests failed` và mã thoát là 0.
+Trong VS Code: mở **Testing view** (biểu tượng bình thí nghiệm ở thanh bên trái); cấu hình nằm ở `.vscode/settings.json`.
 
 ## Chạy
 

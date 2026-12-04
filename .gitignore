@@ -12,7 +12,8 @@ out/
 .project
 .idea/
 *.iml
-.vscode/
+.vscode/*
+!.vscode/settings.json
 
 # Dữ liệu sinh ra khi chạy
 data/*
