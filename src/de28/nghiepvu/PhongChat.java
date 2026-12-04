@@ -29,12 +29,25 @@ public class PhongChat {
         };
     }
 
-    public void ra(String ten) {
-        throw new UnsupportedOperationException("Chưa làm");
+    /**
+     * F08: khách rời phòng. Gỡ đúng phiên này (so ==, không theo tên) rồi báo cả phòng.
+     * Phiên đã bị gỡ trước đó vì chết (F07) thì vẫn báo, vì đây là lần báo duy nhất.
+     */
+    public void ra(String ten, NoiNhan noi) {
+        danhSach.xoaNoi(noi);
+        phatTin(new TinNhan(ten, ten + " đã rời phòng", LocalDateTime.now(), LoaiTin.RA));
     }
 
+    /**
+     * F08: xử lý một dòng của khách đã vào phòng. Tin chat thì phát cho cả phòng;
+     * kết quả phân tích được trả lại để phiên biết làm tiếp (thoát, báo lỗi, ...).
+     */
     public KetQua<YeuCau> xuLy(String ten, String dong) {
-        throw new UnsupportedOperationException("Chưa làm");
+        KetQua<YeuCau> kq = boPhanTich.phanTich(dong);
+        if (kq instanceof KetQua.ThanhCong<YeuCau> hopLe && hopLe.giaTri() instanceof YeuCau.GuiTin guiTin) {
+            phatTin(new TinNhan(ten, guiTin.noiDung(), LocalDateTime.now(), LoaiTin.CHAT));
+        }
+        return kq;
     }
 
     /**

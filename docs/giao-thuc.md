@@ -28,7 +28,9 @@ Mọi dòng bắt đầu bằng `/` đều được coi là lệnh; vì vậy `/
 | Vừa kết nối, và sau mỗi lần tên bị từ chối | `Nhập tên của bạn:` | F04 |
 | Tên được nhận | `Chào mừng An vào phòng!` | F04 |
 | Tin chat, tin vào/ra | `TinNhan.dinhDang()`: `[HH:mm] Ten: noi dung` hoặc `[HH:mm] *** An đã vào phòng` | F01, F07 |
-| Lỗi (`KetQua.ThatBai`) | `Lỗi: ` + lý do, ví dụ `Lỗi: Tên An đã có người dùng` | F04 (dùng lại ở F08) |
+| Lỗi (`KetQua.ThatBai`) | `Lỗi: ` + lý do, ví dụ `Lỗi: Tên An đã có người dùng`, `Lỗi: Lệnh không tồn tại: /abc` | F04, F08 |
+| Có người rời phòng (`/quit`, đóng cửa sổ, mất mạng) | `[HH:mm] *** An đã rời phòng` (gửi cho những người còn lại) | F08 |
+| `/who`, `/stats` trước khi làm F09, F10 | `Lỗi: Lệnh /who chưa hỗ trợ`, `Lỗi: Lệnh /stats chưa hỗ trợ` | F08 (tạm) |
 
 ### Đặt tên (F04)
 
@@ -58,6 +60,21 @@ S: Chào mừng Binh vào phòng!
 S: [09:00] An: xin chào          (lịch sử)
 S: [09:01] An: có ai không       (lịch sử)
 S: [09:05] *** Binh đã vào phòng
+```
+
+### Vòng đọc và rời phòng (F08)
+
+Sau khi vào phòng, mỗi dòng khách gửi được `BoPhanTichLenh` phân tích (mục 1). Lỗi được báo riêng
+cho khách đó bằng `Lỗi: …` và **kết nối vẫn giữ**. `/quit`, đóng cửa sổ (`readLine()` trả `null`)
+hay mất mạng (`SocketException`) đều kết thúc phiên: máy chủ gỡ tên, báo những người còn lại
+`*** An đã rời phòng` **đúng một lần**, rồi đóng socket. Khách rời khi chưa đặt tên xong thì không có
+thông báo ra.
+
+```
+C(An): /abc
+S(An): Lỗi: Lệnh không tồn tại: /abc
+C(An): /quit
+S(Binh): [09:10] *** An đã rời phòng
 ```
 | Trả lời `/who`, `/stats` | *(chốt ở F09, F10)* | F09, F10 |
 
