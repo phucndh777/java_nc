@@ -45,6 +45,20 @@ S: Nhập tên của bạn:
 C: An
 S: Chào mừng An vào phòng!
 ```
+
+### Vào phòng và phát tin (F07)
+
+Ngay sau dòng chào, máy chủ gửi riêng cho người mới tối đa 20 tin CHAT gần nhất (cũ trước),
+rồi báo cả phòng (kể cả người mới) dòng `[HH:mm] *** An đã vào phòng`.
+Mỗi tin chat được gửi tới **mọi người trong phòng, kể cả người gửi**. Khách nào ghi không được
+(`checkError()` trả true) thì bị gỡ khỏi phòng, những người khác vẫn nhận tin.
+
+```
+S: Chào mừng Binh vào phòng!
+S: [09:00] An: xin chào          (lịch sử)
+S: [09:01] An: có ai không       (lịch sử)
+S: [09:05] *** Binh đã vào phòng
+```
 | Trả lời `/who`, `/stats` | *(chốt ở F09, F10)* | F09, F10 |
 
 Các ô *chốt ở…* được điền khi làm chức năng tương ứng.

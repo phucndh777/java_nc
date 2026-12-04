@@ -93,6 +93,37 @@ class DanhSachKetNoiTest {
         assertDoesNotThrow(() -> ds.xoa("An"));
     }
 
+    // --- Xoá theo nơi nhận (F07: gỡ khách đã chết) ---
+
+    @Test
+    void xoaNoiGoDungNguoiDo() {
+        NoiGia an = new NoiGia("An");
+        ds.dangKy("An", an);
+        dangKyThanhCong("Binh");
+        ds.xoaNoi(an);
+        assertEquals(List.of("Binh"), ds.danhSachTen());
+    }
+
+    @Test
+    void xoaNoiCuKhongGoNguoiMoiCungTen() {
+        NoiGia anCu = new NoiGia("An");
+        NoiGia anMoi = new NoiGia("An");
+        ds.dangKy("An", anCu);
+        ds.xoa("An");
+        ds.dangKy("An", anMoi);
+
+        ds.xoaNoi(anCu);
+
+        assertEquals(List.of(anMoi), List.copyOf(ds.tatCa()));
+    }
+
+    @Test
+    void xoaNoiKhongCoThiKhongLamGi() {
+        dangKyThanhCong("An");
+        assertDoesNotThrow(() -> ds.xoaNoi(new NoiGia("Binh")));
+        assertEquals(List.of("An"), ds.danhSachTen());
+    }
+
     // --- Lấy danh sách ---
 
     @Test

@@ -32,6 +32,14 @@ public class DanhSachKetNoi {
         ketNoi.remove(khoa(ten));
     }
 
+    /**
+     * F07: gỡ đúng nơi nhận này (so bằng ==, không so theo tên), để khách đã chết
+     * không kéo theo người mới vừa lấy lại cùng tên.
+     */
+    public void xoaNoi(NoiNhan noi) {
+        ketNoi.values().removeIf(k -> k.noi() == noi);
+    }
+
     /** Bản chụp tên đang ở trong phòng, sắp xếp A→Z không phân biệt hoa thường. */
     public List<String> danhSachTen() {
         List<String> ten = new ArrayList<>();
