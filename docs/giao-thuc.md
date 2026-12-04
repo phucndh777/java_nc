@@ -25,9 +25,26 @@ Mọi dòng bắt đầu bằng `/` đều được coi là lệnh; vì vậy `/
 
 | Khi nào | Nội dung dòng | Chức năng |
 |---|---|---|
-| Vừa kết nối, mời đặt tên | *(chốt ở F04)* | F04 |
+| Vừa kết nối, và sau mỗi lần tên bị từ chối | `Nhập tên của bạn:` | F04 |
+| Tên được nhận | `Chào mừng An vào phòng!` | F04 |
 | Tin chat, tin vào/ra | `TinNhan.dinhDang()`: `[HH:mm] Ten: noi dung` hoặc `[HH:mm] *** An đã vào phòng` | F01, F07 |
-| Lỗi (`KetQua.ThatBai`) | *(dạng dòng lỗi chốt ở F08)* | F08 |
+| Lỗi (`KetQua.ThatBai`) | `Lỗi: ` + lý do, ví dụ `Lỗi: Tên An đã có người dùng` | F04 (dùng lại ở F08) |
+
+### Đặt tên (F04)
+
+Khách gửi một dòng là tên. Máy chủ bỏ khoảng trắng hai đầu rồi kiểm (`KiemTraTen`):
+1–20 ký tự, chỉ gồm chữ (kể cả tiếng Việt có dấu), số và `_`; tên không phân biệt hoa thường
+khi so trùng (`An` trùng `an`). Sai hoặc trùng → `Lỗi: …` rồi hỏi lại, không giới hạn số lần.
+Khách ngắt kết nối khi đang hỏi tên → máy chủ dừng phiên, không giữ tên nào.
+
+```
+S: Nhập tên của bạn:
+C: An Binh
+S: Lỗi: Tên chỉ gồm chữ, số và dấu _
+S: Nhập tên của bạn:
+C: An
+S: Chào mừng An vào phòng!
+```
 | Trả lời `/who`, `/stats` | *(chốt ở F09, F10)* | F09, F10 |
 
 Các ô *chốt ở…* được điền khi làm chức năng tương ứng.
