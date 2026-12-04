@@ -275,12 +275,34 @@ class MayChuChatTest {
         assertDuoi("] An: vẫn ở đây", an.doc());
     }
 
+    // --- F09: /who ---
+
     @Test
-    void whoVaStatsTamBaoChuaHoTro() throws Exception {
+    void whoChiTraLoiNguoiHoi() throws Exception {
+        KhachThu an = vaoPhong("An");
+        KhachThu binh = vaoPhong("Binh");
+        assertDuoi("*** Binh đã vào phòng", an.doc());
+
+        binh.gui("/WHO");
+        assertEquals("Đang ở trong phòng (2 người): An, Binh", binh.doc());
+
+        // An không nhận dòng /who: dòng tiếp theo của An là tin chat này.
+        an.gui("tiếp");
+        assertDuoi("] An: tiếp", an.doc());
+    }
+
+    @Test
+    void whoKemThamSoBaoLoi() throws Exception {
         KhachThu an = vaoPhong("An");
 
-        an.gui("/who");
-        assertEquals("Lỗi: Lệnh /who chưa hỗ trợ", an.doc());
+        an.gui("/who abc");
+        assertEquals("Lỗi: Lệnh /who không nhận tham số", an.doc());
+    }
+
+    @Test
+    void statsTamBaoChuaHoTro() throws Exception {
+        KhachThu an = vaoPhong("An");
+
         an.gui("/stats");
         assertEquals("Lỗi: Lệnh /stats chưa hỗ trợ", an.doc());
     }

@@ -6,6 +6,8 @@ import de28.model.LoaiTin;
 import de28.model.TinNhan;
 import de28.model.YeuCau;
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.stream.Collectors;
 
 // F04, F07, F09, F10: điều phối phòng chat (vào, ra, xử lý dòng, phát tin).
 public class PhongChat {
@@ -62,6 +64,17 @@ public class PhongChat {
                 danhSach.xoaNoi(noi);
             }
         }
+    }
+
+    /**
+     * F09: trả lời lệnh /who, ví dụ "Đang ở trong phòng (2 người): An, Binh".
+     * Tên sắp A→Z không phân biệt hoa thường để kết quả ổn định.
+     */
+    public String nguoiDangO() {
+        List<String> ten = danhSach.danhSachTen();
+        return ten.stream()
+                .sorted(String.CASE_INSENSITIVE_ORDER)
+                .collect(Collectors.joining(", ", "Đang ở trong phòng (" + ten.size() + " người): ", ""));
     }
 
     /** F07: gửi lịch sử cho người vừa vào, rồi báo cả phòng "An đã vào phòng". */
