@@ -1,0 +1,6 @@
+# Mọi tệp văn bản dùng LF, để git trên Windows và WSL thấy giống nhau
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.jar binary
