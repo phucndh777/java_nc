@@ -19,8 +19,12 @@ public class PhongChat {
         this.nhatKy = nhatKy;
     }
 
+    /** F04: kiểm tên rồi giữ chỗ tên; trả tên đã bỏ khoảng trắng hai đầu. */
     public KetQua<String> vao(String ten, NoiNhan noi) {
-        throw new UnsupportedOperationException("Chưa làm");
+        return switch (kiemTraTen.kiemTra(ten)) {
+            case KetQua.ThanhCong<String> hopLe -> danhSach.dangKy(hopLe.giaTri(), noi);
+            case KetQua.ThatBai<String> loi -> loi;
+        };
     }
 
     public void ra(String ten) {

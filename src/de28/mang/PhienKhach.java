@@ -1,7 +1,10 @@
 package de28.mang;
 
+import de28.model.KetQua;
 import de28.nghiepvu.NoiNhan;
 import de28.nghiepvu.PhongChat;
+import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.PrintWriter;
 import java.net.Socket;
 
@@ -23,9 +26,32 @@ public class PhienKhach implements Runnable, NoiNhan {
         throw new UnsupportedOperationException("Chưa làm");
     }
 
+    /**
+     * F04: hỏi tên tới khi được nhận; tên sai hoặc trùng thì báo lỗi và hỏi lại.
+     * Khách ngắt kết nối khi đang hỏi (readLine trả null) thì trả ThatBai.
+     */
+    KetQua<String> hoiTen(BufferedReader docVao, PrintWriter ghiRa) throws IOException {
+        while (true) {
+            ghiRa.println("Nhập tên của bạn:");
+            String dong = docVao.readLine();
+            if (dong == null) {
+                return new KetQua.ThatBai<>("Khách ngắt kết nối khi đang hỏi tên");
+            }
+            KetQua<String> kq = phong.vao(dong, this);
+            switch (kq) {
+                case KetQua.ThanhCong<String> daVao -> {
+                    ten = daVao.giaTri();
+                    ghiRa.println("Chào mừng " + ten + " vào phòng!");
+                    return kq;
+                }
+                case KetQua.ThatBai<String> loi -> ghiRa.println("Lỗi: " + loi.lyDo());
+            }
+        }
+    }
+
     @Override
     public String ten() {
-        throw new UnsupportedOperationException("Chưa làm");
+        return ten;
     }
 
     @Override
