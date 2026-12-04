@@ -81,7 +81,8 @@ Chưa đóng gói thì chạy từ `bin` sau khi biên dịch:
 - Cổng gõ sai (không phải số nguyên từ 1 đến 65535) → báo lỗi kèm cách dùng rồi dừng.
 - Cổng đang bị chiếm → `Lỗi: Cổng 5000 đang bị chiếm…`; chọn cổng khác.
 - Máy chủ chưa bật → máy khách báo `Không kết nối được tới máy chủ …`.
-- Tiếng Việt bị lỗi font trong cửa sổ lệnh: chạy `chcp 65001` trước khi mở máy khách.
+- Tiếng Việt hiện thành `?` trong cửa sổ lệnh: chạy `chcp 65001` trước khi mở máy chủ hoặc máy khách
+  (mỗi cửa sổ một lần). Tin gửi qua mạng luôn là UTF-8, nên chỉ phần in ra màn hình bị ảnh hưởng.
 - Dừng máy chủ: Ctrl+C. Rời phòng: gõ `/quit` (kể cả lúc đang được hỏi tên).
 
 ## Lệnh giao thức
