@@ -12,7 +12,7 @@ import java.io.PrintWriter;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 
-// F04, F07, F08: phiên của một khách trên máy chủ (đặt tên, vòng đọc, dọn dẹp khi rời).
+// F04, F07, F08, F09: phiên của một khách trên máy chủ (đặt tên, vòng đọc, dọn dẹp khi rời).
 public class PhienKhach implements Runnable, NoiNhan {
 
     private final Socket socket;
@@ -67,7 +67,7 @@ public class PhienKhach implements Runnable, NoiNhan {
                         case YeuCau.Thoat thoat -> {
                             return;
                         }
-                        case YeuCau.Who who -> gui("Lỗi: Lệnh /who chưa hỗ trợ");
+                        case YeuCau.Who who -> gui(phong.nguoiDangO()); // F09: chỉ gửi cho người hỏi
                         case YeuCau.Stats stats -> gui("Lỗi: Lệnh /stats chưa hỗ trợ");
                         case YeuCau.GuiTin guiTin -> {
                             // PhongChat.xuLy đã phát tin cho cả phòng.

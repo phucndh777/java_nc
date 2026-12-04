@@ -30,7 +30,8 @@ Mọi dòng bắt đầu bằng `/` đều được coi là lệnh; vì vậy `/
 | Tin chat, tin vào/ra | `TinNhan.dinhDang()`: `[HH:mm] Ten: noi dung` hoặc `[HH:mm] *** An đã vào phòng` | F01, F07 |
 | Lỗi (`KetQua.ThatBai`) | `Lỗi: ` + lý do, ví dụ `Lỗi: Tên An đã có người dùng`, `Lỗi: Lệnh không tồn tại: /abc` | F04, F08 |
 | Có người rời phòng (`/quit`, đóng cửa sổ, mất mạng) | `[HH:mm] *** An đã rời phòng` (gửi cho những người còn lại) | F08 |
-| `/who`, `/stats` trước khi làm F09, F10 | `Lỗi: Lệnh /who chưa hỗ trợ`, `Lỗi: Lệnh /stats chưa hỗ trợ` | F08 (tạm) |
+| Trả lời `/who` (chỉ gửi cho người hỏi) | `Đang ở trong phòng (2 người): An, Binh` | F09 |
+| `/stats` trước khi làm F10 | `Lỗi: Lệnh /stats chưa hỗ trợ` | F08 (tạm) |
 
 ### Đặt tên (F04)
 
@@ -78,6 +79,19 @@ S(An): Lỗi: Lệnh không tồn tại: /abc
 C(An): /quit
 S(Binh): [09:10] *** An đã rời phòng
 ```
-| Trả lời `/who`, `/stats` | *(chốt ở F09, F10)* | F09, F10 |
+
+### Lệnh /who (F09)
+
+Máy chủ trả **một dòng, chỉ cho người hỏi**: số người rồi các tên (đúng như lúc đặt), sắp A→Z không
+phân biệt hoa thường, cách nhau bằng `, `. Người hỏi cũng có trong danh sách; chỉ có một mình thì
+`Đang ở trong phòng (1 người): An`. Người đã rời hoặc chưa đặt tên xong không có trong danh sách.
+`/who` kèm tham số → `Lỗi: Lệnh /who không nhận tham số`.
+
+```
+C(Binh): /who
+S(Binh): Đang ở trong phòng (3 người): An, Binh, chi
+```
+
+| Trả lời `/stats` | *(chốt ở F10)* | F10 |
 
 Các ô *chốt ở…* được điền khi làm chức năng tương ứng.
