@@ -75,7 +75,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
   - `nghiepvu`: `NoiNhan`, `DanhSachKetNoi`, `LichSuTin`, `ThongKeTin`, `KiemTraTen`, `BoPhanTichLenh`, `PhongChat`
   - `luutru`: `NhatKyChat`, `NhatKyCsv`, `LuuTruException`
   - `mang`: `MayChuChat`, `PhienKhach`, `MayKhachChat`
-  - `giaodien`: `ChayMayChu`, `ChayMayKhach`
+  - `giaodien`: `ChayMayChu`, `ChayMayKhach`, `ThamSo`
   - Chiều phụ thuộc: giaodien → mang → nghiepvu → luutru; mọi tầng dùng `model`.
     **Tầng nghiệp vụ không import `java.net` hay lớp của `mang`/`giaodien`**; nó chỉ biết interface `NoiNhan`.
 - **Cách diễn đạt thất bại:** mọi phép nghiệp vụ trả `KetQua<T>` (`KetQua.ThanhCong` / `KetQua.ThatBai`),

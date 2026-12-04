@@ -16,11 +16,12 @@ AJP201-De28-PhongChat/
 │  │              KiemTraTen, BoPhanTichLenh, PhongChat
 │  ├─ luutru/     NhatKyChat, NhatKyCsv, LuuTruException
 │  ├─ mang/       MayChuChat, PhienKhach, MayKhachChat
-│  └─ giaodien/   ChayMayChu, ChayMayKhach
+│  └─ giaodien/   ChayMayChu, ChayMayKhach, ThamSo
 ├─ test/de28/     kiểm thử JUnit 5
 ├─ lib/           junit-platform-console-standalone-1.11.4.jar
 ├─ data/          nhật ký chat khi chạy
 ├─ docs/          bảng chức năng, sơ đồ
+├─ dong-goi.bat   đóng gói may-chu.jar, may-khach.jar
 └─ README.md
 ```
 
@@ -52,19 +53,36 @@ java -jar lib/junit-platform-console-standalone-1.11.4.jar execute -cp bin --sca
 Kết quả đạt khi dòng cuối có `0 tests failed` và mã thoát là 0.
 Trong VS Code: mở **Testing view** (biểu tượng bình thí nghiệm ở thanh bên trái); cấu hình nằm ở `.vscode/settings.json`.
 
+## Đóng gói jar
+
+```powershell
+.\dong-goi.bat
+```
+
+Tạo `may-chu.jar` và `may-khach.jar` ở thư mục gốc (cần JDK 21; nếu có `JAVA_HOME` thì dùng JDK ở đó).
+
 ## Chạy
 
-Máy chủ (cổng mặc định 5000):
+Máy chủ (tham số: cổng, mặc định 5000):
 
 ```powershell
-java -cp bin de28.giaodien.ChayMayChu 5000
+java -jar may-chu.jar 5000
 ```
 
-Máy khách (mở thêm cửa sổ cho mỗi người):
+Máy khách (tham số: máy chủ, cổng, mặc định `localhost 5000`; mở thêm cửa sổ cho mỗi người):
 
 ```powershell
-java -cp bin de28.giaodien.ChayMayKhach localhost 5000
+java -jar may-khach.jar localhost 5000
 ```
+
+Chưa đóng gói thì chạy từ `bin` sau khi biên dịch:
+`java -cp bin de28.giaodien.ChayMayChu 5000` và `java -cp bin de28.giaodien.ChayMayKhach localhost 5000`.
+
+- Cổng gõ sai (không phải số nguyên từ 1 đến 65535) → báo lỗi kèm cách dùng rồi dừng.
+- Cổng đang bị chiếm → `Lỗi: Cổng 5000 đang bị chiếm…`; chọn cổng khác.
+- Máy chủ chưa bật → máy khách báo `Không kết nối được tới máy chủ …`.
+- Tiếng Việt bị lỗi font trong cửa sổ lệnh: chạy `chcp 65001` trước khi mở máy khách.
+- Dừng máy chủ: Ctrl+C. Rời phòng: gõ `/quit` (kể cả lúc đang được hỏi tên).
 
 ## Lệnh giao thức
 

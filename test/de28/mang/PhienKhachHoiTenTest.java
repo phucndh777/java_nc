@@ -2,6 +2,7 @@ package de28.mang;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 import de28.model.KetQua;
 import de28.nghiepvu.NoiNhan;
@@ -75,6 +76,27 @@ class PhienKhachHoiTenTest {
     @Test
     void ngatKetNoiSauKhiGoSaiThiThatBai() throws IOException {
         assertInstanceOf(KetQua.ThatBai.class, hoiTen("An Binh\n"));
+        assertEquals(List.of(MOI, "Lỗi: Tên chỉ gồm chữ, số và dấu _", MOI), cacDongDaGui());
+    }
+
+    // F13 (lỗi tìm thấy khi chạy jar): gõ /quit lúc đang hỏi tên thì thôi hỏi, không coi là tên sai.
+
+    @Test
+    void quitKhiDangHoiTenThiThatBaiVaKhongHoiTiep() throws IOException {
+        assertInstanceOf(KetQua.ThatBai.class, hoiTen("/quit\nAn\n"));
+        assertEquals(List.of(MOI), cacDongDaGui());
+        assertNull(phien.ten(), "Không được vào phòng với tên gõ sau /quit");
+    }
+
+    @Test
+    void quitKhongPhanBietHoaThuongVaBoKhoangTrang() throws IOException {
+        assertInstanceOf(KetQua.ThatBai.class, hoiTen("  /QUIT \n"));
+        assertEquals(List.of(MOI), cacDongDaGui());
+    }
+
+    @Test
+    void quitSauKhiGoSaiTenThiThatBai() throws IOException {
+        assertInstanceOf(KetQua.ThatBai.class, hoiTen("An Binh\n/quit\n"));
         assertEquals(List.of(MOI, "Lỗi: Tên chỉ gồm chữ, số và dấu _", MOI), cacDongDaGui());
     }
 }

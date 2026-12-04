@@ -37,7 +37,9 @@ Mọi dòng bắt đầu bằng `/` đều được coi là lệnh; vì vậy `/
 Khách gửi một dòng là tên. Máy chủ bỏ khoảng trắng hai đầu rồi kiểm (`KiemTraTen`):
 1–20 ký tự, chỉ gồm chữ (kể cả tiếng Việt có dấu), số và `_`; tên không phân biệt hoa thường
 khi so trùng (`An` trùng `an`). Sai hoặc trùng → `Lỗi: …` rồi hỏi lại, không giới hạn số lần.
-Khách ngắt kết nối khi đang hỏi tên → máy chủ dừng phiên, không giữ tên nào.
+Khách ngắt kết nối hoặc gửi `/quit` (không phân biệt hoa thường) khi đang hỏi tên → máy chủ
+đóng kết nối, không giữ tên nào, không thông báo ra (F13: trước đó `/quit` bị coi là tên sai nên
+máy khách F11 treo).
 
 ```
 S: Nhập tên của bạn:
