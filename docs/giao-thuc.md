@@ -31,7 +31,7 @@ Mọi dòng bắt đầu bằng `/` đều được coi là lệnh; vì vậy `/
 | Lỗi (`KetQua.ThatBai`) | `Lỗi: ` + lý do, ví dụ `Lỗi: Tên An đã có người dùng`, `Lỗi: Lệnh không tồn tại: /abc` | F04, F08 |
 | Có người rời phòng (`/quit`, đóng cửa sổ, mất mạng) | `[HH:mm] *** An đã rời phòng` (gửi cho những người còn lại) | F08 |
 | Trả lời `/who` (chỉ gửi cho người hỏi) | `Đang ở trong phòng (2 người): An, Binh` | F09 |
-| `/stats` trước khi làm F10 | `Lỗi: Lệnh /stats chưa hỗ trợ` | F08 (tạm) |
+| Trả lời `/stats` (chỉ gửi cho người hỏi) | `Thống kê số tin: An 2, Binh 1` | F10 |
 
 ### Đặt tên (F04)
 
@@ -92,6 +92,15 @@ C(Binh): /who
 S(Binh): Đang ở trong phòng (3 người): An, Binh, chi
 ```
 
-| Trả lời `/stats` | *(chốt ở F10)* | F10 |
+### Lệnh /stats (F10)
 
-Các ô *chốt ở…* được điền khi làm chức năng tương ứng.
+Máy chủ trả **một dòng, chỉ cho người hỏi**: số tin chat của từng người, đếm trên **mọi tin đã
+phát** từ lúc máy chủ bật (không chỉ 20 tin của lịch sử). Tin vào/ra và các lệnh không tính;
+người đã rời vẫn được tính. Sắp giảm dần theo số tin, bằng nhau thì theo tên A→Z không phân biệt
+hoa thường. Chưa có tin chat nào thì `Thống kê số tin: chưa có tin nào`.
+`/stats` kèm tham số → `Lỗi: Lệnh /stats không nhận tham số`.
+
+```
+C(Binh): /stats
+S(Binh): Thống kê số tin: An 2, Binh 1
+```
