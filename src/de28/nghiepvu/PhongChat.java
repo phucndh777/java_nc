@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
-// F04, F07, F09, F10, F12: điều phối phòng chat (vào, ra, xử lý dòng, phát tin).
+// F04, F07, F09, F10, F12, M01: điều phối phòng chat (vào, ra, xử lý dòng, phát tin).
 public class PhongChat {
 
     private final DanhSachKetNoi danhSach = new DanhSachKetNoi();
@@ -93,6 +93,30 @@ public class PhongChat {
         for (TinNhan t : tinCu) {
             thongKe.ghiNhan(t);
         }
+    }
+
+    /**
+     * M01: tin riêng; chỉ người nhận và người gửi nhận dòng "(riêng) An → Binh: ...".
+     * Không đi qua phatTin nên không vào lịch sử, thống kê hay nhật ký. Trả tên người nhận (đúng như lúc đặt).
+     */
+    public KetQua<String> guiRieng(String nguoiGui, NoiNhan noiGui, String tenNhan, String noiDung) {
+        return switch (danhSach.tim(tenNhan)) {
+            case KetQua.ThatBai<DanhSachKetNoi.KetNoi> loi -> new KetQua.ThatBai<>(loi.lyDo());
+            case KetQua.ThanhCong<DanhSachKetNoi.KetNoi> thay -> guiToi(nguoiGui, noiGui, thay.giaTri(), noiDung);
+        };
+    }
+
+    private KetQua<String> guiToi(String nguoiGui, NoiNhan noiGui, DanhSachKetNoi.KetNoi nhan, String noiDung) {
+        if (nhan.noi() == noiGui) {
+            return new KetQua.ThatBai<>("Không thể gửi tin riêng cho chính mình");
+        }
+        String dong = new TinNhan(nguoiGui, noiDung, LocalDateTime.now(), LoaiTin.RIENG).dinhDangRieng(nhan.ten());
+        if (!nhan.noi().gui(dong)) {
+            danhSach.xoaNoi(nhan.noi()); // như F07: khách đã mất kết nối thì gỡ khỏi phòng
+            return new KetQua.ThatBai<>("Không có ai tên " + nhan.ten() + " trong phòng");
+        }
+        noiGui.gui(dong);
+        return new KetQua.ThanhCong<>(nhan.ten());
     }
 
     /** F10: trả lời lệnh /stats, ví dụ "Thống kê số tin: An 2, Binh 1". */

@@ -124,6 +124,30 @@ class DanhSachKetNoiTest {
         assertEquals(List.of("An"), ds.danhSachTen());
     }
 
+    // --- Tìm theo tên (M01: tin riêng) ---
+
+    @Test
+    void timKhongPhanBietHoaThuongTraTenHienThiVaNoiNhan() {
+        NoiGia binh = new NoiGia("Binh");
+        ds.dangKy("Binh", binh);
+
+        assertEquals(new KetQua.ThanhCong<>(new DanhSachKetNoi.KetNoi("Binh", binh)), ds.tim("bINH"));
+    }
+
+    @Test
+    void timTenKhongCoThiThatBai() {
+        dangKyThanhCong("An");
+        assertEquals(new KetQua.ThatBai<>("Không có ai tên Dung trong phòng"), ds.tim("Dung"));
+    }
+
+    @Test
+    void timNguoiDaRoiThiThatBai() {
+        NoiGia binh = new NoiGia("Binh");
+        ds.dangKy("Binh", binh);
+        ds.xoaNoi(binh);
+        assertInstanceOf(KetQua.ThatBai.class, ds.tim("Binh"));
+    }
+
     // --- Lấy danh sách ---
 
     @Test

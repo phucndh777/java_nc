@@ -83,4 +83,18 @@ class TinNhanTest {
         TinNhan tin = new TinNhan("An", "An đã vào phòng", LUC_10_15_30, loai);
         assertEquals("[10:15] *** An đã vào phòng", tin.dinhDang());
     }
+
+    // --- M01: tin riêng ---
+
+    @Test
+    void dinhDangTinRiengCoDanhDauRieng() {
+        TinNhan tin = new TinNhan("An", "chào Binh", LUC_10_15_30, LoaiTin.RIENG);
+        assertEquals("[10:15] (riêng) An: chào Binh", tin.dinhDang());
+    }
+
+    @Test
+    void dinhDangTinRiengKemNguoiNhan() {
+        TinNhan tin = new TinNhan("An", "chào Binh", LUC_10_15_30, LoaiTin.RIENG);
+        assertEquals("[10:15] (riêng) An → Binh: chào Binh", tin.dinhDangRieng("Binh"));
+    }
 }

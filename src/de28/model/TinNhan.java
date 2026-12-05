@@ -31,6 +31,12 @@ public record TinNhan(String nguoiGui, String noiDung, LocalDateTime thoiDiem, L
         return switch (loai) {
             case CHAT -> gio + nguoiGui + ": " + noiDung;
             case VAO, RA, HE_THONG -> gio + "*** " + noiDung;
+            case RIENG -> gio + "(riêng) " + nguoiGui + ": " + noiDung;
         };
+    }
+
+    /** M01: dòng tin riêng kèm người nhận, gửi cho cả người nhận và người gửi. */
+    public String dinhDangRieng(String nguoiNhan) {
+        return "[" + thoiDiem.format(GIO_PHUT) + "] (riêng) " + nguoiGui + " → " + nguoiNhan + ": " + noiDung;
     }
 }
