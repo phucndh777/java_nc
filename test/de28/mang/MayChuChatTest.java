@@ -322,6 +322,38 @@ class MayChuChatTest {
         assertDuoi("] An: tiếp", an.doc());
     }
 
+    // --- M01: tin riêng ---
+
+    @Test
+    void tinRiengChiToiNguoiNhanVaNguoiGui() throws Exception {
+        KhachThu an = vaoPhong("An");
+        KhachThu binh = vaoPhong("Binh");
+        assertDuoi("*** Binh đã vào phòng", an.doc());
+        KhachThu chi = vaoPhong("Chi");
+        assertDuoi("*** Chi đã vào phòng", an.doc());
+        assertDuoi("*** Chi đã vào phòng", binh.doc());
+
+        an.gui("/w binh chào riêng nhé");
+
+        assertDuoi("] (riêng) An → Binh: chào riêng nhé", binh.doc());
+        assertDuoi("] (riêng) An → Binh: chào riêng nhé", an.doc());
+        // Chi không nhận tin riêng: dòng tiếp theo của Chi là tin chat này.
+        chi.gui("có gì vui");
+        assertDuoi("] Chi: có gì vui", chi.doc());
+    }
+
+    @Test
+    void tinRiengLoiBaoChoNguoiGui() throws Exception {
+        KhachThu an = vaoPhong("An");
+
+        an.gui("/w Dung alo");
+        assertEquals("Lỗi: Không có ai tên Dung trong phòng", an.doc());
+        an.gui("/w An alo");
+        assertEquals("Lỗi: Không thể gửi tin riêng cho chính mình", an.doc());
+        an.gui("/w Dung");
+        assertEquals("Lỗi: Cách dùng: /w tên nội dung", an.doc());
+    }
+
     @Test
     void dongRongKhongLamGi() throws Exception {
         KhachThu an = vaoPhong("An");

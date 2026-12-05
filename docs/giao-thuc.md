@@ -16,6 +16,8 @@ Tên lệnh **không phân biệt hoa thường** (`/who`, `/WHO`, `/Who` như n
 | `/who` | `/who` | `Who` | Trả danh sách người đang ở (F09) |
 | `/stats` | `/stats` | `Stats` | Trả số tin theo người (F10) |
 | `/quit` | `/quit` | `Thoat` | Phát thông báo rời phòng, đóng kết nối (F08) |
+| `/w tên nội dung` | `/w Binh chào riêng` | `GuiRieng("Binh", "chào riêng")` | Gửi tin riêng cho Binh (M01) |
+| `/w` thiếu tên hoặc nội dung | `/w`, `/w Binh` | `ThatBai("Cách dùng: /w tên nội dung")` | Báo lỗi, giữ kết nối |
 | Lệnh không có trong bảng | `/abc`, `/`, `/whoami` | `ThatBai("Lệnh không tồn tại: /abc")` | Báo lỗi, **giữ kết nối** |
 | Lệnh trên kèm tham số | `/who abc` | `ThatBai("Lệnh /who không nhận tham số")` | Báo lỗi, giữ kết nối |
 
@@ -32,6 +34,7 @@ Mọi dòng bắt đầu bằng `/` đều được coi là lệnh; vì vậy `/
 | Có người rời phòng (`/quit`, đóng cửa sổ, mất mạng) | `[HH:mm] *** An đã rời phòng` (gửi cho những người còn lại) | F08 |
 | Trả lời `/who` (chỉ gửi cho người hỏi) | `Đang ở trong phòng (2 người): An, Binh` | F09 |
 | Trả lời `/stats` (chỉ gửi cho người hỏi) | `Thống kê số tin: An 2, Binh 1` | F10 |
+| Tin riêng (gửi cho người nhận và người gửi) | `[HH:mm] (riêng) An → Binh: chào riêng` | M01 |
 
 ### Đặt tên (F04)
 
@@ -103,4 +106,23 @@ hoa thường. Chưa có tin chat nào thì `Thống kê số tin: chưa có tin
 ```
 C(Binh): /stats
 S(Binh): Thống kê số tin: An 2, Binh 1
+```
+
+### Tin riêng /w (M01)
+
+`/w tên nội dung`: từ đầu tiên sau `/w` là tên người nhận (không phân biệt hoa thường), phần còn lại
+là nội dung (tối đa 500 ký tự). Dòng `[HH:mm] (riêng) An → Binh: nội dung` được gửi cho **người nhận và
+người gửi**, không ai khác; tên người nhận hiện đúng như lúc đặt. Tin riêng **không** vào lịch sử 20 tin,
+**không** tính vào `/stats` và **không** ghi vào nhật ký CSV.
+
+| Tình huống | Người gửi nhận |
+|---|---|
+| Không có ai tên đó (chưa vào, đã rời, vừa mất kết nối) | `Lỗi: Không có ai tên Dung trong phòng` |
+| Gửi cho chính mình | `Lỗi: Không thể gửi tin riêng cho chính mình` |
+| Thiếu tên hoặc nội dung | `Lỗi: Cách dùng: /w tên nội dung` |
+
+```
+C(An):   /w binh tối nay đi ăn không?
+S(Binh): [20:15] (riêng) An → Binh: tối nay đi ăn không?
+S(An):   [20:15] (riêng) An → Binh: tối nay đi ăn không?
 ```

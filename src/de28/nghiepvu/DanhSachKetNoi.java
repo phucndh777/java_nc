@@ -11,8 +11,8 @@ import java.util.concurrent.ConcurrentHashMap;
 // F05 (và F04 giữ chỗ tên): danh sách kết nối an toàn luồng, tên -> nơi nhận.
 public class DanhSachKetNoi {
 
-    /** Tên đúng như khách gõ (để hiển thị) cùng nơi nhận của khách đó. */
-    private record KetNoi(String ten, NoiNhan noi) {
+    /** Tên đúng như khách gõ (để hiển thị) cùng nơi nhận của khách đó. M01: dùng chung trong package. */
+    record KetNoi(String ten, NoiNhan noi) {
     }
 
     /** Khoá là tên viết thường, nên "An" và "an" là trùng. */
@@ -38,6 +38,15 @@ public class DanhSachKetNoi {
      */
     public void xoaNoi(NoiNhan noi) {
         ketNoi.values().removeIf(k -> k.noi() == noi);
+    }
+
+    /** M01: tìm người đang ở theo tên, không phân biệt hoa thường (ConcurrentHashMap.get). */
+    KetQua<KetNoi> tim(String ten) {
+        KetNoi k = ketNoi.get(khoa(ten));
+        if (k == null) {
+            return new KetQua.ThatBai<>("Không có ai tên " + ten + " trong phòng");
+        }
+        return new KetQua.ThanhCong<>(k);
     }
 
     /** Bản chụp tên đang ở trong phòng, sắp xếp A→Z không phân biệt hoa thường. */

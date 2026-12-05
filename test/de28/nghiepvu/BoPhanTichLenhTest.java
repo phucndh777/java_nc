@@ -54,6 +54,35 @@ class BoPhanTichLenhTest {
         assertTrue(lyDo.contains("500"), "Lý do nên nêu giới hạn 500 ký tự: " + lyDo);
     }
 
+    // --- M01: tin riêng /w tên nội dung ---
+
+    @Test
+    void lenhWTachTenVaNoiDung() {
+        assertEquals(new YeuCau.GuiRieng("Binh", "chào bạn, khoẻ không?"), thanhCong("/w Binh chào bạn, khoẻ không?"));
+    }
+
+    @Test
+    void lenhWKhongPhanBietHoaThuongVaBoKhoangTrangThua() {
+        assertEquals(new YeuCau.GuiRieng("Binh", "chào   bạn"), thanhCong("  /W   Binh    chào   bạn  "));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"/w", "/w   ", "/w Binh", "/w Binh    "})
+    void lenhWThieuTenHoacNoiDungBaoCachDung(String dong) {
+        assertEquals("Cách dùng: /w tên nội dung", lyDoThatBai(dong));
+    }
+
+    @Test
+    void tinRiengQua500KyTuBiTuChoi() {
+        String lyDo = lyDoThatBai("/w Binh " + "a".repeat(501));
+        assertTrue(lyDo.contains("500"), lyDo);
+    }
+
+    @Test
+    void tinRiengDungBang500KyTuDuocNhan() {
+        assertEquals(new YeuCau.GuiRieng("Binh", "a".repeat(500)), thanhCong("/w Binh " + "a".repeat(500)));
+    }
+
     // --- Dòng rỗng ---
 
     @ParameterizedTest

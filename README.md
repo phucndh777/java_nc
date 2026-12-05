@@ -103,4 +103,5 @@ dấu phẩy, ngoặc kép hoặc xuống dòng được bọc ngoặc kép theo
 | dòng thường | phát tin tới mọi người |
 | `/who` | danh sách người đang ở |
 | `/stats` | số tin theo người |
+| `/w tên nội dung` | tin riêng: chỉ người nhận và người gửi thấy |
 | `/quit` | rời phòng |
