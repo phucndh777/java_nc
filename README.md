@@ -22,6 +22,7 @@ AJP201-De28-PhongChat/
 ├─ data/          nhật ký chat khi chạy
 ├─ docs/          bảng chức năng, sơ đồ
 ├─ dong-goi.bat   đóng gói may-chu.jar, may-khach.jar
+├─ kiemthu.bat    chạy toàn bộ kiểm thử bằng một lệnh
 └─ README.md
 ```
 
@@ -42,7 +43,18 @@ javac -encoding UTF-8 --release 21 -d bin (Get-ChildItem -Recurse src -Filter *.
 ## Kiểm thử (JUnit 5)
 
 Thư viện: `lib/junit-platform-console-standalone-1.11.4.jar` (đã có trong repo). Test nằm trong `test/`.
-Biên dịch cả `src/` và `test/` rồi chạy toàn bộ test:
+
+Cách nhanh nhất, một lệnh (biên dịch vào `out\kiemthu`, không đụng `bin`):
+
+```powershell
+.\kiemthu.bat
+```
+
+Dòng cuối là `KẾT QUẢ: MỌI KIỂM THỬ ĐỀU ĐẠT` (mã thoát 0) hoặc `KẾT QUẢ: CÓ KIỂM THỬ THẤT BẠI`
+(mã thoát 1, các test đỏ có dấu ✘); biên dịch lỗi thì báo `Biên dịch thất bại` (mã thoát 1).
+Nếu có `JAVA_HOME` thì dùng JDK ở đó.
+
+Hoặc gõ tay: biên dịch cả `src/` và `test/` rồi chạy toàn bộ test:
 
 ```powershell
 Remove-Item -Recurse -Force bin -ErrorAction SilentlyContinue
