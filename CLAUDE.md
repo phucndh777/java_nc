@@ -72,7 +72,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
   Bảng chức năng: `docs/danh-sach-chuc-nang.md`. Sơ đồ: `docs/so-do/` (`.drawio.png`, mở sửa bằng draw.io).
 - **Package và các tầng** (gốc `src/de28`):
   - `model`: `KetQua`, `TinNhan`, `LoaiTin`, `YeuCau`
-  - `nghiepvu`: `NoiNhan`, `DanhSachKetNoi`, `LichSuTin`, `ThongKeTin`, `KiemTraTen`, `BoPhanTichLenh`, `PhongChat`
+  - `nghiepvu`: `NoiNhan`, `DanhSachKetNoi`, `LichSuTin`, `ThongKeTin`, `KiemTraTen`, `BoPhanTichLenh`, `Phong`, `PhongChat`
   - `luutru`: `NhatKyChat`, `NhatKyCsv`, `LuuTruException`
   - `mang`: `MayChuChat`, `PhienKhach`, `MayKhachChat`
   - `giaodien`: `ChayMayChu`, `ChayMayKhach`, `ThamSo`

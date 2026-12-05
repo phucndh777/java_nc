@@ -5,7 +5,7 @@ import de28.model.TinNhan;
 import de28.model.YeuCau;
 import java.util.Locale;
 
-// F03, M01: phân tích một dòng khách gửi thành YeuCau theo giao thức (docs/giao-thuc.md).
+// F03, M01, M02: phân tích một dòng khách gửi thành YeuCau theo giao thức (docs/giao-thuc.md).
 public class BoPhanTichLenh {
 
     public KetQua<YeuCau> phanTich(String dong) {
@@ -28,6 +28,12 @@ public class BoPhanTichLenh {
         boolean coThamSo = phan.length > 1;
         if (tenLenh.equalsIgnoreCase("/w")) {
             return phanTichTinRieng(coThamSo ? phan[1] : "");
+        }
+        if (tenLenh.equalsIgnoreCase("/join")) {
+            // M02: tên phòng được kiểm ở PhongChat.doiPhong (cùng luật với tên người).
+            return coThamSo
+                    ? new KetQua.ThanhCong<>(new YeuCau.Join(phan[1]))
+                    : new KetQua.ThatBai<>("Cách dùng: /join tên-phòng");
         }
 
         YeuCau yeuCau = switch (tenLenh.toLowerCase(Locale.ROOT)) {

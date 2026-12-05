@@ -13,7 +13,7 @@ AJP201-De28-PhongChat/
 ├─ src/de28/
 │  ├─ model/      KetQua, TinNhan, LoaiTin, YeuCau
 │  ├─ nghiepvu/   NoiNhan, DanhSachKetNoi, LichSuTin, ThongKeTin,
-│  │              KiemTraTen, BoPhanTichLenh, PhongChat
+│  │              KiemTraTen, BoPhanTichLenh, Phong, PhongChat
 │  ├─ luutru/     NhatKyChat, NhatKyCsv, LuuTruException
 │  ├─ mang/       MayChuChat, PhienKhach, MayKhachChat
 │  └─ giaodien/   ChayMayChu, ChayMayKhach, ThamSo
@@ -104,4 +104,5 @@ dấu phẩy, ngoặc kép hoặc xuống dòng được bọc ngoặc kép theo
 | `/who` | danh sách người đang ở |
 | `/stats` | số tin theo người |
 | `/w tên nội dung` | tin riêng: chỉ người nhận và người gửi thấy |
+| `/join tên-phòng` | sang phòng khác (chưa có thì tạo); mới vào ở phòng `chung` |
 | `/quit` | rời phòng |

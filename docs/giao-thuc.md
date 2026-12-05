@@ -18,6 +18,8 @@ Tên lệnh **không phân biệt hoa thường** (`/who`, `/WHO`, `/Who` như n
 | `/quit` | `/quit` | `Thoat` | Phát thông báo rời phòng, đóng kết nối (F08) |
 | `/w tên nội dung` | `/w Binh chào riêng` | `GuiRieng("Binh", "chào riêng")` | Gửi tin riêng cho Binh (M01) |
 | `/w` thiếu tên hoặc nội dung | `/w`, `/w Binh` | `ThatBai("Cách dùng: /w tên nội dung")` | Báo lỗi, giữ kết nối |
+| `/join tên-phòng` | `/join game` | `Join("game")` | Chuyển sang phòng game, chưa có thì tạo (M02) |
+| `/join` thiếu tên phòng | `/join` | `ThatBai("Cách dùng: /join tên-phòng")` | Báo lỗi, giữ kết nối |
 | Lệnh không có trong bảng | `/abc`, `/`, `/whoami` | `ThatBai("Lệnh không tồn tại: /abc")` | Báo lỗi, **giữ kết nối** |
 | Lệnh trên kèm tham số | `/who abc` | `ThatBai("Lệnh /who không nhận tham số")` | Báo lỗi, giữ kết nối |
 
@@ -35,6 +37,7 @@ Mọi dòng bắt đầu bằng `/` đều được coi là lệnh; vì vậy `/
 | Trả lời `/who` (chỉ gửi cho người hỏi) | `Đang ở trong phòng (2 người): An, Binh` | F09 |
 | Trả lời `/stats` (chỉ gửi cho người hỏi) | `Thống kê số tin: An 2, Binh 1` | F10 |
 | Tin riêng (gửi cho người nhận và người gửi) | `[HH:mm] (riêng) An → Binh: chào riêng` | M01 |
+| `/join` thành công (chỉ gửi cho người chuyển) | `Bạn đã sang phòng game` | M02 |
 
 ### Đặt tên (F04)
 
@@ -125,4 +128,34 @@ người gửi**, không ai khác; tên người nhận hiện đúng như lúc 
 C(An):   /w binh tối nay đi ăn không?
 S(Binh): [20:15] (riêng) An → Binh: tối nay đi ăn không?
 S(An):   [20:15] (riêng) An → Binh: tối nay đi ăn không?
+```
+
+### Nhiều phòng /join (M02)
+
+Mới vào, ai cũng ở phòng `chung`. `/join tên-phòng` chuyển sang phòng đó; phòng chưa có thì được tạo.
+Tên phòng theo đúng luật tên người (1–20 ký tự chữ, số, `_`), không phân biệt hoa thường
+(`/join GAME` vào phòng `game`), và hiện đúng như lúc tạo. Phòng không còn ai **vẫn được giữ** cùng 20 tin
+gần nhất của nó.
+
+- Mỗi phòng có danh sách người và **lịch sử 20 tin riêng**. Tin chat, thông báo vào/ra và `/who` chỉ
+  trong phòng hiện tại.
+- Khi chuyển: phòng cũ nhận `*** An đã rời phòng`; người chuyển nhận `Bạn đã sang phòng game`, rồi tối đa
+  20 tin của phòng mới, rồi cả phòng mới (kể cả người chuyển) nhận `*** An đã vào phòng`.
+- Tên người vẫn không trùng trên **toàn máy chủ**; `/w` gửi được tới người ở phòng khác; `/stats` và
+  nhật ký CSV tính mọi phòng (tệp CSV không có cột phòng).
+- Rời máy chủ (`/quit`, mất mạng) chỉ báo người cùng phòng.
+
+| Tình huống | Người gõ nhận |
+|---|---|
+| `/join` phòng đang ở (`/join chung` khi đang ở `chung`) | `Lỗi: Bạn đang ở phòng chung` |
+| Tên phòng sai luật | `Lỗi: Tên phòng không hợp lệ: Tên chỉ gồm chữ, số và dấu _` |
+| Thiếu tên phòng | `Lỗi: Cách dùng: /join tên-phòng` |
+
+```
+C(An):   /join game
+S(Binh): [21:00] *** An đã rời phòng          (Binh ở phòng chung)
+S(An):   Bạn đã sang phòng game
+S(An):   [20:58] Chi: ai chơi không           (lịch sử phòng game)
+S(An):   [21:00] *** An đã vào phòng
+S(Chi):  [21:00] *** An đã vào phòng
 ```

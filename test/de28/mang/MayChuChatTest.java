@@ -354,6 +354,33 @@ class MayChuChatTest {
         assertEquals("Lỗi: Cách dùng: /w tên nội dung", an.doc());
     }
 
+    // --- M02: nhiều phòng ---
+
+    @Test
+    void joinSangPhongKhacThiChatTachRieng() throws Exception {
+        KhachThu an = vaoPhong("An");
+        KhachThu binh = vaoPhong("Binh");
+        assertDuoi("*** Binh đã vào phòng", an.doc());
+
+        an.gui("/join game");
+        assertEquals("Bạn đã sang phòng game", an.doc());
+        assertDuoi("*** An đã vào phòng", an.doc());
+        assertDuoi("*** An đã rời phòng", binh.doc());
+
+        an.gui("/join game");
+        assertEquals("Lỗi: Bạn đang ở phòng game", an.doc());
+        an.gui("/join");
+        assertEquals("Lỗi: Cách dùng: /join tên-phòng", an.doc());
+        an.gui("/who");
+        assertEquals("Đang ở trong phòng (1 người): An", an.doc());
+
+        an.gui("ở phòng game");
+        assertDuoi("] An: ở phòng game", an.doc());
+        // Binh không nhận tin của phòng game: dòng tiếp theo của Binh là tin của chính Binh.
+        binh.gui("ở phòng chung");
+        assertDuoi("] Binh: ở phòng chung", binh.doc());
+    }
+
     @Test
     void dongRongKhongLamGi() throws Exception {
         KhachThu an = vaoPhong("An");
