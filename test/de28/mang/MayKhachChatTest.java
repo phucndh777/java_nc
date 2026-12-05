@@ -157,11 +157,15 @@ class MayKhachChatTest {
                 PipedReader banPhim = new PipedReader(goPhim)) {
             Thread luongMayChu = new Thread(() -> {
                 try (Socket khach = mayChuGia.accept()) {
-                    PrintWriter ra = new PrintWriter(
-                            new OutputStreamWriter(khach.getOutputStream(), StandardCharsets.UTF_8), true);
-                    ra.println(MOI);
                     if (reset) {
-                        khach.setSoLinger(true, 0); // tắt kiểu mất mạng: khách gặp SocketException
+                        // Tắt kiểu mất mạng (RST): khách gặp SocketException. Không gửi gì trước,
+                        // vì khi nhận RST, hệ điều hành được phép bỏ dữ liệu khách chưa kịp đọc
+                        // (trước đây gửi lời mời rồi RST nên test thỉnh thoảng đỏ trên Windows).
+                        khach.setSoLinger(true, 0);
+                    } else {
+                        PrintWriter ra = new PrintWriter(
+                                new OutputStreamWriter(khach.getOutputStream(), StandardCharsets.UTF_8), true);
+                        ra.println(MOI);
                     }
                 } catch (IOException e) {
                     throw new RuntimeException(e);
@@ -172,7 +176,10 @@ class MayKhachChatTest {
             // Bàn phím không bao giờ hết: người dùng chưa gõ gì mà máy chủ đã tắt.
             List<String> manHinh = chayKhach(mayChuGia.getLocalPort(), new BufferedReader(banPhim));
 
-            assertEquals(List.of(MOI, "Máy chủ đã đóng kết nối."), manHinh);
+            List<String> mongDoi = reset
+                    ? List.of("Máy chủ đã đóng kết nối.")
+                    : List.of(MOI, "Máy chủ đã đóng kết nối.");
+            assertEquals(mongDoi, manHinh);
             luongMayChu.join(5000);
         }
     }

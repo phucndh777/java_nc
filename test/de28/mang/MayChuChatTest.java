@@ -299,12 +299,27 @@ class MayChuChatTest {
         assertEquals("Lỗi: Lệnh /who không nhận tham số", an.doc());
     }
 
-    @Test
-    void statsTamBaoChuaHoTro() throws Exception {
-        KhachThu an = vaoPhong("An");
+    // --- F10: /stats ---
 
-        an.gui("/stats");
-        assertEquals("Lỗi: Lệnh /stats chưa hỗ trợ", an.doc());
+    @Test
+    void statsChiTraLoiNguoiHoi() throws Exception {
+        KhachThu an = vaoPhong("An");
+        KhachThu binh = vaoPhong("Binh");
+        assertDuoi("*** Binh đã vào phòng", an.doc());
+        an.gui("một");
+        an.gui("hai");
+        binh.gui("ba");
+        for (int i = 0; i < 3; i++) {
+            an.doc();
+            binh.doc();
+        }
+
+        binh.gui("/STATS");
+        assertEquals("Thống kê số tin: An 2, Binh 1", binh.doc());
+
+        // An không nhận dòng /stats: dòng tiếp theo của An là tin chat này.
+        an.gui("tiếp");
+        assertDuoi("] An: tiếp", an.doc());
     }
 
     @Test

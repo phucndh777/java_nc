@@ -58,6 +58,7 @@ public class PhongChat {
      */
     public void phatTin(TinNhan t) {
         lichSu.them(t);
+        thongKe.ghiNhan(t); // F10: ghi trước khi gửi, để ai đã nhận tin thì /stats đã tính tin đó
         String dong = t.dinhDang();
         for (NoiNhan noi : danhSach.tatCa()) {
             if (!noi.gui(dong)) {
@@ -75,6 +76,11 @@ public class PhongChat {
         return ten.stream()
                 .sorted(String.CASE_INSENSITIVE_ORDER)
                 .collect(Collectors.joining(", ", "Đang ở trong phòng (" + ten.size() + " người): ", ""));
+    }
+
+    /** F10: trả lời lệnh /stats, ví dụ "Thống kê số tin: An 2, Binh 1". */
+    public String thongKe() {
+        return thongKe.bangThongKe();
     }
 
     /** F07: gửi lịch sử cho người vừa vào, rồi báo cả phòng "An đã vào phòng". */
