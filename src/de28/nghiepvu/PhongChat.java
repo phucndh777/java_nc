@@ -1,5 +1,6 @@
 package de28.nghiepvu;
 
+import de28.luutru.LuuTruException;
 import de28.luutru.NhatKyChat;
 import de28.model.KetQua;
 import de28.model.LoaiTin;
@@ -9,7 +10,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
-// F04, F07, F09, F10: điều phối phòng chat (vào, ra, xử lý dòng, phát tin).
+// F04, F07, F09, F10, F12: điều phối phòng chat (vào, ra, xử lý dòng, phát tin).
 public class PhongChat {
 
     private final DanhSachKetNoi danhSach = new DanhSachKetNoi();
@@ -59,6 +60,12 @@ public class PhongChat {
     public void phatTin(TinNhan t) {
         lichSu.them(t);
         thongKe.ghiNhan(t); // F10: ghi trước khi gửi, để ai đã nhận tin thì /stats đã tính tin đó
+        try {
+            nhatKy.ghi(t); // F12
+        } catch (LuuTruException e) {
+            // Lỗi tệp không được làm hỏng phòng chat: tin vẫn phát, chỉ báo người vận hành máy chủ.
+            System.err.println("Lỗi ghi nhật ký: " + e.getMessage());
+        }
         String dong = t.dinhDang();
         for (NoiNhan noi : danhSach.tatCa()) {
             if (!noi.gui(dong)) {
@@ -76,6 +83,16 @@ public class PhongChat {
         return ten.stream()
                 .sorted(String.CASE_INSENSITIVE_ORDER)
                 .collect(Collectors.joining(", ", "Đang ở trong phòng (" + ten.size() + " người): ", ""));
+    }
+
+    /**
+     * F12: nạp tin của các lần chạy trước (đọc từ nhật ký) vào thống kê F10.
+     * Chỉ thống kê: không gửi cho ai, không vào lịch sử 20 tin, không ghi lại vào nhật ký.
+     */
+    public void napThongKe(List<TinNhan> tinCu) {
+        for (TinNhan t : tinCu) {
+            thongKe.ghiNhan(t);
+        }
     }
 
     /** F10: trả lời lệnh /stats, ví dụ "Thống kê số tin: An 2, Binh 1". */

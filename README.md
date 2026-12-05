@@ -85,6 +85,17 @@ Chưa đóng gói thì chạy từ `bin` sau khi biên dịch:
   (mỗi cửa sổ một lần). Tin gửi qua mạng luôn là UTF-8, nên chỉ phần in ra màn hình bị ảnh hưởng.
 - Dừng máy chủ: Ctrl+C. Rời phòng: gõ `/quit` (kể cả lúc đang được hỏi tên).
 
+## Nhật ký chat
+
+Máy chủ ghi mọi tin (chat, vào, ra) vào `data/nhat-ky-chat.csv`, tính từ thư mục đang đứng khi chạy
+lệnh `java` (thư mục `data/` tự tạo nếu chưa có). Các cột: `thoiDiem,nguoiGui,loai,noiDung`; nội dung có
+dấu phẩy, ngoặc kép hoặc xuống dòng được bọc ngoặc kép theo chuẩn CSV.
+
+- Bật máy chủ lần sau: tệp được đọc lại để `/stats` tính cả tin của các lần chạy trước
+  (`Đã nạp N tin từ nhật ký …`). Tệp hỏng → báo lỗi, thống kê bắt đầu từ 0, máy chủ vẫn chạy.
+- Không ghi được tệp (bị khoá, chỉ đọc, ổ đầy) → chat vẫn chạy, máy chủ in `Lỗi ghi nhật ký: …`.
+- Muốn thống kê lại từ đầu: tắt máy chủ rồi xoá tệp.
+
 ## Lệnh giao thức
 
 | Khách gửi | Ý nghĩa |
