@@ -108,7 +108,7 @@ class PhongChatRiengTest {
         assertEquals(new KetQua.ThatBai<>("Không có ai tên Binh trong phòng"),
                 phong.guiRieng("An", an, "Binh", "alo"));
         assertEquals(List.of(), an.daNhan, "Không gửi bản sao khi người nhận không nhận được");
-        assertEquals("Đang ở trong phòng (1 người): An", phong.nguoiDangO());
+        assertEquals("Đang ở trong phòng (1 người): An", phong.nguoiDangO("An"));
     }
 
     @Test

@@ -83,6 +83,30 @@ class BoPhanTichLenhTest {
         assertEquals(new YeuCau.GuiRieng("Binh", "a".repeat(500)), thanhCong("/w Binh " + "a".repeat(500)));
     }
 
+    // --- M02: /join tên-phòng ---
+
+    @ParameterizedTest
+    @ValueSource(strings = {"/join game", "/JOIN game", "  /Join   game  "})
+    void lenhJoinLayTenPhong(String dong) {
+        assertEquals(new YeuCau.Join("game"), thanhCong(dong));
+    }
+
+    @Test
+    void lenhJoinGiuNguyenPhanSauDeTangNghiepVuKiemTenPhong() {
+        assertEquals(new YeuCau.Join("a  b"), thanhCong("/join a  b"));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"/join", "/JOIN", "/join    "})
+    void lenhJoinThieuTenPhongBaoCachDung(String dong) {
+        assertEquals("Cách dùng: /join tên-phòng", lyDoThatBai(dong));
+    }
+
+    @Test
+    void lenhJoinxKhongTonTai() {
+        assertTrue(lyDoThatBai("/joinx game").contains("không tồn tại"));
+    }
+
     // --- Dòng rỗng ---
 
     @ParameterizedTest

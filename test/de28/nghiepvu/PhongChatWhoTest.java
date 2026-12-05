@@ -25,7 +25,7 @@ class PhongChatWhoTest {
     @Test
     void chiCoMotMinh() {
         vao("An");
-        assertEquals("Đang ở trong phòng (1 người): An", phong.nguoiDangO());
+        assertEquals("Đang ở trong phòng (1 người): An", phong.nguoiDangO("An"));
     }
 
     @Test
@@ -34,14 +34,14 @@ class PhongChatWhoTest {
         vao("Chi");
         vao("an_2");
         vao("An");
-        assertEquals("Đang ở trong phòng (4 người): An, an_2, binh, Chi", phong.nguoiDangO());
+        assertEquals("Đang ở trong phòng (4 người): An, an_2, binh, Chi", phong.nguoiDangO("An"));
     }
 
     @Test
     void tenHienDungNhuLucDat() {
         vao("  Bình  ");
         vao("an");
-        assertEquals("Đang ở trong phòng (2 người): an, Bình", phong.nguoiDangO());
+        assertEquals("Đang ở trong phòng (2 người): an, Bình", phong.nguoiDangO("An"));
     }
 
     @Test
@@ -51,7 +51,7 @@ class PhongChatWhoTest {
 
         phong.ra("Binh", binh);
 
-        assertEquals("Đang ở trong phòng (1 người): An", phong.nguoiDangO());
+        assertEquals("Đang ở trong phòng (1 người): An", phong.nguoiDangO("An"));
     }
 
     @Test
@@ -59,6 +59,6 @@ class PhongChatWhoTest {
         vao("An");
         vao("An Binh"); // sai luật tên
         vao("an");      // trùng An
-        assertEquals("Đang ở trong phòng (1 người): An", phong.nguoiDangO());
+        assertEquals("Đang ở trong phòng (1 người): An", phong.nguoiDangO("An"));
     }
 }
